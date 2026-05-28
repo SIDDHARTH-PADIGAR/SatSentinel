@@ -1,0 +1,24 @@
+data:
+  channels: ["P-1", "S-1", "E-1", "E-13", "A-1", "D-1"]
+  window_size: 250
+  stride_train: 10
+  stride_test: 1
+  dataset_url: "https://raw.githubusercontent.com/khundman/telemanom/master/data/train/" # This is just base for downloading if needed, but we'll use a specific way to download.
+  labels_url: "https://raw.githubusercontent.com/khundman/telemanom/master/labeled_anomalies.csv"
+
+model:
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  epochs: 50
+  batch_size: 64
+  lr: 0.001
+  threshold_multiplier: 3.0  # mean + N*std
+  ema_span: 10
+
+agent:
+  llm_model: "deepseek/deepseek-v4-flash:free"
+  embedding_model: "all-MiniLM-L6-v2"
+  retrieval_k: 4
+  chunk_size: 500
+  chunk_overlap: 50
